@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy - Courses</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #f9fafb;
+      --text-color: #0f172a;
+      --card-bg: #ffffff;
+      --accent: #2563eb;
+    }
+    body.dark-mode {
+      --bg-color: #0f172a;
+      --text-color: #f8fafc;
+      --card-bg: #1e293b;
+      --accent: #60a5fa;
+    }
+    body {
+      background-color: var(--bg-color);
+      font-family: Arial, sans-serif;
+      color: var(--text-color);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 999;
+      background-color: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--accent);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+    .theme-toggle:hover {
+      background-color: var(--accent);
+      color: white;
+    }
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: var(--card-bg);
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      padding: 20px;
+      position: fixed;
+    }
+    .sidebar h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      cursor: pointer;
+      color: var(--accent);
+    }
+    .sidebar h1:hover::after {
+      content: "Click to view the journey of Study Buddy 🏠";
+      position: absolute;
+      top: 120%;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 5px;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .sidebar nav a {
+      display: block;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      text-decoration: none;
+      color: var(--text-color);
+      transition: background-color 0.3s ease;
+    }
+    .sidebar nav a.active,
+    .sidebar nav a:hover {
+      background-color: #dbeafe;
+      font-weight: bold;
+    }
+    .content {
+      margin-left: 270px;
+      padding: 20px;
+    }
+    .header {
+      margin-bottom: 20px;
+    }
+    .header h2 {
+      font-weight: 600;
+    }
+    .search-filter {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .search-filter input {
+      width: 100%;
+      max-width: 500px;
+    }
+    .filters .btn {
+      margin: 2px;
+    }
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .course-card {
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .course-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .course-content {
+      padding: 15px;
+    }
+    .course-content .badge {
+      font-size: 0.7rem;
+    }
+    .course-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌗 Toggle Mode</button>
+  <div class="sidebar">
+    <h1 onclick="window.location.href='about.html'">Study Buddy</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="index.html" class="active">Courses</a>
+      <a href="collab.html">Collaboration</a>
+      <a href="celendar.html">Calendar</a>
+      <a href="#">Resources</a>
+      <a href="todo.html">TASK-BAR</a>
+    </nav>
+  </div>
+  <div class="content">
+    <div class="header">
+      <h2>Explore Courses</h2>
+      <p>Discover courses designed to help you master new skills and achieve your goals.</p>
+    </div>
+    <div class="search-filter">
+      <input class="form-control" placeholder="Search courses by title, description, instructor, or tags" />
+      <div class="filters mt-2 mt-md-0">
+        <span>Difficulty:</span>
+        <button class="btn btn-outline-secondary btn-sm">Beginner</button>
+        <button class="btn btn-outline-secondary btn-sm">Intermediate</button>
+        <button class="btn btn-outline-secondary btn-sm">Advanced</button>
+      </div>
+    </div>
+    <div class="course-grid">
+       <!-- 1 -->
+       <div class="course-card">
+        <img src="/allIMG/web.jpeg" alt="Web Development" />
+        <div class="course-content">
+          <span class="badge bg-success">Beginner</span>
+          <span class="float-end text-muted">6 weeks</span>
+          <h5 class="mt-2">Intro to Web Development</h5>
+          <p>Start your journey with HTML, CSS, and JavaScript to build engaging websites.</p>
+          <span class="badge bg-primary">html</span>
+          <span class="badge bg-primary">css</span>
+          <span class="badge bg-primary">javascript</span>
+          <div class="course-footer">
+            <small>Instructor: Mr. Rohit Sharma</small>
+            <button class="btn btn-outline-primary btn-sm">Start</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="course-card">
+        <img src="/allIMG/py.jpeg" alt="Python" />
+        <div class="course-content">
+          <span class="badge bg-success">Beginner</span>
+          <span class="float-end text-muted">5 weeks</span>
+          <h5 class="mt-2">Python Programming</h5>
+          <p>Learn Python from basics to build logic, automate tasks, and analyze data.</p>
+          <span class="badge bg-primary">python</span>
+          <span class="badge bg-primary">automation</span>
+          <span class="badge bg-primary">logic</span>
+          <div class="course-footer">
+            <small>Instructor: Ms. Neha Patel</small>
+            <button class="btn btn-outline-primary btn-sm">Start</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="course-card">
+        <img src="/allIMG/data scinc.jpeg" alt="Data Science" />
+        <div class="course-content">
+          <span class="badge bg-warning text-dark">Intermediate</span>
+          <span class="float-end text-muted">8 weeks</span>
+          <h5 class="mt-2">Data Science Foundations</h5>
+          <p>Analyze, interpret, and visualize data with Python, Pandas, and Matplotlib.</p>
+          <span class="badge bg-primary">data</span>
+          <span class="badge bg-primary">python</span>
+          <span class="badge bg-primary">pandas</span>
+          <div class="course-footer">
+            <small>Instructor: Dr. Meera Joshi</small>
+            <button class="btn btn-primary btn-sm">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="course-card">
+        <img src="/allIMG/uixi.jpeg" alt="UX Design" />
+        <div class="course-content">
+          <span class="badge bg-success">Beginner</span>
+          <span class="float-end text-muted">5 weeks</span>
+          <h5 class="mt-2">UX/UI Design Basics</h5>
+          <p>Understand the core principles of user-centered design, usability, and interface aesthetics.</p>
+          <span class="badge bg-primary">ux</span>
+          <span class="badge bg-primary">ui</span>
+          <span class="badge bg-primary">design</span>
+          <div class="course-footer">
+            <small>Instructor: Ms. Laura Kim</small>
+            <button class="btn btn-outline-primary btn-sm">Start</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="course-card">
+        <img src="/allIMG/cyb security.jpeg" alt="Cybersecurity" />
+        <div class="course-content">
+          <span class="badge bg-warning text-dark">Intermediate</span>
+          <span class="float-end text-muted">7 weeks</span>
+          <h5 class="mt-2">Cybersecurity Essentials</h5>
+          <p>Learn to protect systems and data through modern security strategies and practices.</p>
+          <span class="badge bg-primary">security</span>
+          <span class="badge bg-primary">networking</span>
+          <span class="badge bg-primary">tools</span>
+          <div class="course-footer">
+            <small>Instructor: Mr. Anil Gupta</small>
+            <button class="btn btn-primary btn-sm">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 -->
+      <div class="course-card">
+        <img src="/allIMG/blockchain.jpeg" alt="Blockchain" />
+        <div class="course-content">
+          <span class="badge bg-danger">Advanced</span>
+          <span class="float-end text-muted">12 weeks</span>
+          <h5 class="mt-2">Blockchain Development</h5>
+          <p>Dive into blockchain architecture, smart contracts, and Ethereum app development.</p>
+          <span class="badge bg-primary">blockchain</span>
+          <span class="badge bg-primary">solidity</span>
+          <span class="badge bg-primary">crypto</span>
+          <div class="course-footer">
+            <small>Instructor: Prof. Kevin Zhao</small>
+            <button class="btn btn-primary btn-sm">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 -->
+      <div class="course-card">
+        <img src="/allIMG/dgital makting.jpeg" alt="Marketing" />
+        <div class="course-content">
+          <span class="badge bg-success">Beginner</span>
+          <span class="float-end text-muted">4 weeks</span>
+          <h5 class="mt-2">Digital Marketing Fundamentals</h5>
+          <p>Master SEO, email campaigns, and social media strategy in a digital-first world.</p>
+          <span class="badge bg-primary">seo</span>
+          <span class="badge bg-primary">email</span>
+          <span class="badge bg-primary">social</span>
+          <div class="course-footer">
+            <small>Instructor: Ms. Priya Rao</small>
+            <button class="btn btn-outline-primary btn-sm">Start</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 -->
+      <div class="course-card">
+        <img src="/allIMG/CC with aws.jpeg" alt="Cloud" />
+        <div class="course-content">
+          <span class="badge bg-warning text-dark">Intermediate</span>
+          <span class="float-end text-muted">9 weeks</span>
+          <h5 class="mt-2">Cloud Computing with AWS</h5>
+          <p>Get hands-on with AWS services, deployment models, and scalability best practices.</p>
+          <span class="badge bg-primary">aws</span>
+          <span class="badge bg-primary">cloud</span>
+          <span class="badge bg-primary">devops</span>
+          <div class="course-footer">
+            <small>Instructor: Mr. Daniel Park</small>
+            <button class="btn btn-primary btn-sm">Enroll</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+    </div>
+  </div>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    });
+    function toggleTheme() {
+      document.body.classList.toggle("dark-mode");
+      const theme = document.body.classList.contains("dark-mode") ? "dark" : "light";
+      localStorage.setItem("theme", theme);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Buddy - To-Do Guide</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --text: #1e293b;
+      --card: #ffffff;
+    }
+    body.dark-mode {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --card: #1e293b;
+    }
+    body {
+      background-color: var(--bg);
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text);
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 999;
+      background-color: var(--card);
+      color: var(--text);
+      border: 1px solid #2563eb;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .guide-container {
+      max-width: 1200px;
+      margin: auto;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+    .todo-list input, .todo-list select, .todo-list button {
+      margin-bottom: 10px;
+    }
+    .fade-delete {
+      animation: fadeOut 0.5s ease forwards;
+    }
+    @keyframes fadeOut {
+      to { opacity: 0; transform: scale(0.95); height: 0; padding: 0; margin: 0; overflow: hidden; }
+    }
+    .priority-box span, .status-box span {
+      padding: 5px 12px;
+      border-radius: 15px;
+      margin-right: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    #flowchartCanvas {
+      border: 1px dashed #ccc;
+      width: 100%;
+      height: 300px;
+      margin-top: 20px;
+      cursor: crosshair;
+    }
+    .canvas-tools {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌗 Toggle Mode</button>
+  <div class="guide-container">
+  <div class="text-end mb-3">
+    <a href="index.html" class="btn btn-outline-secondary">← Back to Dashboard</a>
+  </div>
+  <h2 class="section-title">📋 To-Do Guide</h2>
+
+    <div class="todo-list">
+      <input type="text" id="todoInput" placeholder="Task title" class="form-control d-inline" style="width: 20%;">
+      <input type="text" id="todoDesc" placeholder="Description" class="form-control d-inline" style="width: 35%;">
+      <select id="prioritySelect" class="form-select d-inline" style="width: 15%;">
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="statusSelect" class="form-select d-inline" style="width: 15%;">
+        <option value="Pending">Pending</option>
+        <option value="Running">Running</option>
+        <option value="Completed">Completed</option>
+      </select>
+      <input type="file" id="fileInput" class="form-control d-inline" style="width: 15%;">
+      <button class="btn btn-primary" onclick="addTask()">Add Task</button>
+
+      <div class="priority-box mt-3">
+        <strong>Filter by Priority:</strong>
+        <span class="badge bg-danger" onclick="filterTasks('High')">High</span>
+        <span class="badge bg-warning text-dark" onclick="filterTasks('Medium')">Medium</span>
+        <span class="badge bg-secondary" onclick="filterTasks('Low')">Low</span>
+        <span class="badge bg-dark" onclick="filterTasks('All')">Show All</span>
+      </div>
+      <div class="status-box mt-2">
+        <strong>Filter by Status:</strong>
+        <span class="badge bg-primary" onclick="filterStatus('Pending')">Pending</span>
+        <span class="badge bg-info text-dark" onclick="filterStatus('Running')">Running</span>
+        <span class="badge bg-success" onclick="filterStatus('Completed')">Completed</span>
+        <span class="badge bg-dark" onclick="filterStatus('All')">Show All</span>
+      </div>
+
+      <ul id="todoItems" class="mt-4 list-group"></ul>
+      <button class="btn btn-outline-dark mt-3" onclick="exportToPDF()">📄 Export as PDF</button>
+    </div>
+
+    <hr>
+    <h4>🧠 Flowchart Drawing</h4>
+    <canvas id="flowchartCanvas"></canvas>
+    <div class="canvas-tools">
+      <button class="btn btn-outline-secondary btn-sm" onclick="clearCanvas()">Clear</button>
+      <button class="btn btn-outline-success btn-sm" onclick="downloadCanvas()">Download</button>
+      <input type="file" accept="image/*" onchange="uploadImage(event)" class="form-control form-control-sm mt-2" />
+    </div>
+
+    <hr>
+    <h4>💡 Productivity Tips</h4>
+    <ul>
+      <li><strong>80/20 Rule:</strong> Focus on the 20% tasks that produce 80% of results.</li>
+      <li><strong>Pomodoro:</strong> 25 min work / 5 min break cycles.</li>
+      <li><strong>Eisenhower Matrix:</strong> Prioritize urgent vs important.</li>
+      <li><strong>Time Blocking:</strong> Assign time slots to each task.</li>
+    </ul>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="fileModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">📎 File Preview</h5>
+          <button class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <img id="modalImage" class="img-fluid" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('tasks')) || [];
+    let currentPriorityFilter = 'All';
+    let currentStatusFilter = 'All';
+
+    function saveTasks() {
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    function addTask() {
+      const title = todoInput.value.trim();
+      const description = todoDesc.value.trim();
+      const priority = prioritySelect.value;
+      const status = statusSelect.value;
+      const file = fileInput.files[0];
+      const fileName = file ? file.name : '';
+      const fileURL = file ? URL.createObjectURL(file) : '';
+      if (title) {
+        tasks.push({ title, description, priority, status, file: fileName, fileURL });
+        saveTasks();
+        todoInput.value = ""; todoDesc.value = ""; fileInput.value = "";
+        renderTasks();
+      }
+    }
+
+    function deleteTask(index) {
+      tasks.splice(index, 1);
+      saveTasks();
+      renderTasks();
+    }
+
+    function updateTask(index) {
+      const t = tasks[index];
+      t.title = prompt("Title:", t.title) || t.title;
+      t.description = prompt("Description:", t.description) || t.description;
+      t.priority = prompt("Priority:", t.priority) || t.priority;
+      t.status = prompt("Status:", t.status) || t.status;
+      saveTasks();
+      renderTasks();
+    }
+
+    function filterTasks(priority) {
+      currentPriorityFilter = priority;
+      renderTasks();
+    }
+    function filterStatus(status) {
+      currentStatusFilter = status;
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById("todoItems");
+      list.innerHTML = "";
+      tasks.forEach((t, i) => {
+        const match = (currentPriorityFilter === 'All' || t.priority === currentPriorityFilter) &&
+                      (currentStatusFilter === 'All' || t.status === currentStatusFilter);
+        if (match) {
+          const li = document.createElement("li");
+          li.className = "list-group-item d-flex justify-content-between align-items-center";
+          li.innerHTML = `
+            <div onclick='${t.file ? `showFileModal("${t.fileURL}")` : ''}' style='cursor: ${t.file ? 'pointer' : 'default'};'>
+              <strong>${t.title}</strong> [${t.priority}, ${t.status}]<br>
+              <small>${t.description}</small><br>
+              ${t.file ? `<span class='text-muted'>📎 ${t.file}</span>` : ''}
+            </div>
+            <div class='btn-group'>
+              <button class='btn btn-sm btn-outline-info' onclick='updateTask(${i})'>Update</button>
+              <button class='btn btn-sm btn-outline-danger' onclick='deleteTask(${i})'>Delete</button>
+            </div>`;
+          list.appendChild(li);
+        }
+      });
+    }
+
+    function showFileModal(src) {
+      modalImage.src = src;
+      new bootstrap.Modal(document.getElementById("fileModal")).show();
+    }
+
+    const canvas = document.getElementById("flowchartCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    canvas.addEventListener("mousedown", () => drawing = true);
+    canvas.addEventListener("mouseup", () => drawing = false);
+    canvas.addEventListener("mouseout", () => drawing = false);
+    canvas.addEventListener("mousemove", e => {
+      if (!drawing) return;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#1f2937";
+      const r = canvas.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    });
+    function clearCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+    }
+    function downloadCanvas() {
+      const a = document.createElement('a');
+      a.download = 'flowchart.png';
+      a.href = canvas.toDataURL();
+      a.click();
+    }
+    function uploadImage(e) {
+      const f = e.target.files[0];
+      const r = new FileReader();
+      r.onload = ev => {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = ev.target.result;
+      };
+      if (f) r.readAsDataURL(f);
+    }
+
+    async function exportToPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.text("Study Buddy Task List", 10, 10);
+      let y = 20;
+      tasks.forEach((t, i) => {
+        doc.text(`${i + 1}. ${t.title} [${t.priority}, ${t.status}]`, 10, y);
+        doc.text(`→ ${t.description}`, 10, y + 6);
+        if (t.file) doc.text(`📎 ${t.file}`, 10, y + 12);
+        y += 22;
+        if (y > 270) { doc.addPage(); y = 20; }
+      });
+      doc.save("study-buddy-tasks.pdf");
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Buddy - Collaboration</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --card: #ffffff;
+    }
+    body.dark-mode {
+      --bg: #0f172a;
+      --text: #f8fafc;
+      --card: #1e293b;
+    }
+    body {
+      background-color: var(--bg);
+      font-family: 'Segoe UI', sans-serif;
+      color: var(--text);
+      transition: all 0.3s ease;
+    }
+    .sidebar {
+      width: 250px;
+      height: 100vh;
+      background-color: var(--card);
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+      padding: 20px;
+      position: fixed;
+    }
+    .sidebar h1 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      position: relative;
+      cursor: pointer;
+      color: #2563eb;
+    }
+    .sidebar h1:hover::after {
+      content: "Click to view the journey of Study Buddy 🏠";
+      position: absolute;
+      top: 120%;
+      left: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 5px;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .sidebar nav a {
+      display: block;
+      padding: 10px 15px;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .sidebar nav a.active,
+    .sidebar nav a:hover {
+      background-color: #dbeafe;
+      font-weight: bold;
+    }
+    .content {
+      margin-left: 270px;
+      padding: 20px;
+    }
+    .section-header {
+      margin-bottom: 30px;
+    }
+    .section-header h2 {
+      font-weight: 600;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card-box {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .card-box h5 {
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .study-group, .project {
+      margin-top: 30px;
+    }
+    .badge-status {
+      font-size: 0.75rem;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .progress-bar {
+      height: 8px;
+    }
+    .theme-toggle {
+      position: fixed;
+      top: 15px;
+      right: 20px;
+      z-index: 999;
+      background-color: var(--card);
+      color: var(--text);
+      border: 1px solid #2563eb;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .theme-toggle:hover {
+      background-color: #2563eb;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <button class="theme-toggle" onclick="toggleTheme()">🌗 Toggle Mode</button>
+  <div class="sidebar">
+    <h1 onclick="window.location.href='about.html'">Study Buddy</h1>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="courses.html">Courses</a>
+      <a href="index.html" class="active">Collaboration</a>
+      <a href="celendar.html">Calendar</a>
+      <a href="#">Resources</a>
+      <a href="todo.html">TASK-BAR</a>
+    </nav>
+  </div>
+
+  <div class="content">
+    <div class="section-header">
+      <h2>Collaboration Hub</h2>
+      <p>Connect with fellow students, join study groups, and collaborate on projects for deeper learning and community building.</p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card-box text-center">
+        <h5>Study Groups</h5>
+        <p>Join subject-specific study groups for collaborative learning.</p>
+        <button class="btn btn-outline-primary btn-sm">Find Study Groups</button>
+      </div>
+      <div class="card-box text-center">
+        <h5>Discussion Forums</h5>
+        <p>Participate in course-specific discussions and Q&A.</p>
+        <button class="btn btn-outline-primary btn-sm">Browse Forums</button>
+      </div>
+      <div class="card-box text-center">
+        <h5>Virtual Sessions</h5>
+        <p>Join live study sessions and collaborative meetings.</p>
+        <button class="btn btn-outline-primary btn-sm">Start Session</button>
+      </div>
+    </div>
+
+    <div class="study-group">
+      <h4 class="mt-5">Active Study Groups</h4>
+      <div class="card-grid">
+        <div class="card-box">
+          <h5>Data Science Study Group</h5>
+          <p><strong>Next Topic:</strong> Machine Learning Algorithms</p>
+          <p><strong>Schedule:</strong> 10/10/2023, 18:00</p>
+          <p><strong>Members:</strong> AJ, SC, NG, EC</p>
+          <button class="btn btn-outline-secondary btn-sm">View Group</button>
+        </div>
+        <div class="card-box">
+          <h5>Web Development Workshop <span class="badge bg-danger">Live Now</span></h5>
+          <p><strong>Next Topic:</strong> React Hooks & State Management</p>
+          <p><strong>Schedule:</strong> 15/10/2023, 15:00</p>
+          <p><strong>Members:</strong> ML, AJ, TR, SM</p>
+          <button class="btn btn-primary btn-sm">Join Session</button>
+        </div>
+        <div class="card-box">
+          <h5>Business Analytics Team</h5>
+          <p><strong>Next Topic:</strong> Data Visualization Techniques</p>
+          <p><strong>Schedule:</strong> 12/10/2023, 17:30</p>
+          <p><strong>Members:</strong> JW, EC, AJ</p>
+          <button class="btn btn-outline-secondary btn-sm">View Group</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <h4 class="mt-5">Collaborative Projects</h4>
+      <div class="card-grid">
+        <div class="card-box">
+          <h5>Climate Change Research Paper</h5>
+          <p>Collaborative research on climate change impacts on urban areas.</p>
+          <p><strong>Team Members:</strong> RK, NS, AJ</p>
+          <p><strong>Progress:</strong></p>
+          <div class="progress">
+            <div class="progress-bar bg-info" style="width: 65%;"></div>
+          </div>
+        </div>
+        <div class="card-box">
+          <h5>Mobile App Development</h5>
+          <p>Building a campus navigation app for new students.</p>
+          <p><strong>Team Members:</strong> KM, RP, ZS</p>
+          <p><strong>Progress:</strong></p>
+          <div class="progress">
+            <div class="progress-bar bg-warning" style="width: 40%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark-mode");
+      }
+    });
+  </script>
+</body>
+</html>
